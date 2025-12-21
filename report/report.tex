@@ -1,12 +1,13 @@
 \documentclass[11pt, titlepage]{report}
 \usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
-\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue]{hyperref} %pour faire des liens dans le rapport
+\usepackage[colorlinks=true, linkcolor=Blue]{hyperref} %pour faire des liens dans le rapport
 \usepackage{indentfirst} %rajoute indentation premier paragraphe après chapitre
 \usepackage{graphicx} %pour les figures (arborescence de fichiers, makefile...)
 \usepackage{float} %pour bien positionner les figures
 \usepackage{amsmath} %pour les \text{}
 \usepackage{listings} %pour les zones de codes
 \usepackage{setspace}
+\usepackage[dvipsnames]{xcolor}
 
 \geometry{margin=2.5cm}
 
@@ -37,10 +38,19 @@
 
 \end{titlepage}
 
+\hypersetup{linkcolor=black}
 \tableofcontents
+\hypersetup{linkcolor=Blue}
 
 \chapter{Introduction}
-Dans ce rapport, est abordé la manipulation d'une base de donnée de joueurs de football. Plus précisément, notre objectif a été d'essayer de regrouper les différents joueurs de foot présents dans la base de données suivant leur poste (voir les différents postes d'une équipe de foot \hyperref[postes_foot]{Figure 1.1}). Pour cela, nous avons choisi d'utiliser la méthode des \textit{K-means} comme décrit dans la \hyperref[méthode]{partie 3}. Puis, nous analysons les résultats de l'utilisation de cette méthode sur la base de donnée présentée en \hyperref[données]{partie 2} dans la \hyperref[analyse]{partie 4}. Enfin, une conclusion du travail précédent est faite en \hyperref[conclusion]{dernière page}.
+Dans ce rapport est abordé la manipulation d'une base de donnée de joueurs de football. Plus précisément, notre objectif a été d'essayer de regrouper les différents joueurs de foot présents dans la base de données selon leur poste sur le terrain (voir les différents postes d'une équipe de foot \textit{\hyperref[postes_foot]{Figure 1.1}}). Pour cela, nous avons choisi d'utiliser la méthode des \textit{K-means} comme décrit dans la \textit{\hyperref[méthode]{partie 3}}. Puis, nous analysons les résultats de l'utilisation de cette méthode sur la base de données présentée en \textit{\hyperref[données]{partie 2}} dans la \textit{\hyperref[analyse]{partie 4}}. Enfin, une conclusion du travail précédent est faite en \textit{\hyperref[conclusion]{dernière page}}.\\[1cm]
+
+\begin{figure}[H]
+  \begin{center}
+    \includegraphics[scale=0.7]{postes_foot.png}\label{postes_foot}
+    \caption{Représentation classique des postes au football}
+  \end{center}
+\end{figure}
 
 \newpage
 \chapter{Présentation de la base de données}
