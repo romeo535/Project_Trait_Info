@@ -1,0 +1,61 @@
+\documentclass[11pt, titlepage]{report}
+\usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue]{hyperref} %pour faire des liens dans le rapport
+\usepackage{indentfirst} %rajoute indentation premier paragraphe après chapitre
+\usepackage{graphicx} %pour les figures (arborescence de fichiers, makefile...)
+\usepackage{float} %pour bien positionner les figures
+\usepackage{amsmath} %pour les \text{}
+\usepackage{listings} %pour les zones de codes
+\usepackage{setspace}
+
+\geometry{margin=2.5cm}
+
+\renewcommand{\contentsname}{Table des matières} %renomme la table des matières
+\renewcommand{\chaptername}{Partie} %renomme les chapitres en partie
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+
+    \textsc{\LARGE Rapport projet 1er semestre}\\[1.5cm]
+
+    \rule{\linewidth}{0.5mm}\\[0.4cm]
+    {\huge \bfseries Clustering footballistique}\\[0.4cm]
+    \rule{\linewidth}{0.5mm}\\[1.5cm]
+
+    \large
+    \textbf{Auteurs :} Roméo TESTASECCA, Adonis JALOUNEIX\\
+    \textbf{Matière :} Traitement de l'information\\
+    \textbf{Encadrant :} Charles BRAZIER
+
+    \vfill
+    \begin{center}
+        \includegraphics[scale=0.3]{logo_enseirb.pdf}\\[0.1cm]
+        \large S5 - Année 2025--2026
+    \end{center}
+
+\end{titlepage}
+
+\tableofcontents
+
+\chapter{Introduction}
+Dans ce rapport, est abordé la manipulation d'une base de donnée de joueurs de football. Plus précisément, notre objectif a été d'essayer de regrouper les différents joueurs de foot présents dans la base de données suivant leur poste (voir les différents postes d'une équipe de foot \hyperref[postes_foot]{Figure 1.1}). Pour cela, nous avons choisi d'utiliser la méthode des \textit{K-means} comme décrit dans la \hyperref[méthode]{partie 3}. Puis, nous analysons les résultats de l'utilisation de cette méthode sur la base de donnée présentée en \hyperref[données]{partie 2} dans la \hyperref[analyse]{partie 4}. Enfin, une conclusion du travail précédent est faite en \hyperref[conclusion]{dernière page}.
+
+\newpage
+\chapter{Présentation de la base de données}
+\label{données}
+
+\newpage
+\chapter{La méthode utilisée}
+\label{méthode}
+
+\newpage
+\chapter{Analyse des résultats}
+\label{analyse}
+
+\newpage
+\chapter{Conclusion}
+\label{conclusion}
+
+\end{document}
