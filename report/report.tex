@@ -9,6 +9,8 @@
 \usepackage{setspace}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{csvsimple}
+\usepackage{booktabs}
+\usepackage{subcaption}
 
 \geometry{margin=2.5cm}
 
@@ -48,7 +50,8 @@ Dans ce rapport est abordé la manipulation d'une base de donnée de joueurs de 
 
 \begin{figure}[H]
   \begin{center}
-    \includegraphics[scale=0.7]{postes_foot.png}\label{postes_foot}
+    \includegraphics[scale=0.7]{postes_foot.png}
+    \label{postes_foot}
     \caption{Représentation classique des postes au football}
   \end{center}
 \end{figure}
@@ -56,25 +59,57 @@ Dans ce rapport est abordé la manipulation d'une base de donnée de joueurs de 
 \newpage
 \chapter{Présentation de la base de données}
 \label{données}
-La base de données des caractéristiques de multiple joueurs de foot\footnote{lien vers la base de données} est extraite des notations du célèbre jeu \textit{EA FC} (anciennement \textit{FIFA}), précisément le $21^{\text{ème}}$ du nom. Celle-ci est structurée sous forme de table et est constituée de 550 individus (joueurs) et de 68 attributs. Ces attributs peuvent être qualitatifs comme le poste du joueur sur le terrain (défenseur central, ailier gauche, gardien...) ou bien plutôt quantitatives comme ses notes attribués par l'éditeur EA concernant plusieurs aspects footballistiques (dribble, contrôle de balle...). Nous avons considéré ces statistiques comme fiables étant donné la renommée de la licence et, naturellement, la volonté de l'éditeur de proposer au joueur l'expérience la plus fidèle à la réalité lorsqu'il jouera avec son équipe préférée dans le jeu. De plus, cette base de donnée nous met à disposition un très grand évantail d'informations concernant chaque joueurs, ce qui favorisera sûrement la fiabilité de notre clustering.
+La base de données des caractéristiques de multiple joueurs de foot\footnote{lien vers la base de données} est extraite des notations du célèbre jeu \textit{EA FC} (anciennement \textit{FIFA}), précisément le $21^{\text{ème}}$ du nom. Celle-ci est structurée sous forme de table et est constituée de 550 individus (joueurs) et de 68 attributs. Ces attributs peuvent être qualitatifs comme le poste du joueur sur le terrain (défenseur central, ailier gauche, gardien...) ou bien plutôt quantitatifs comme ses notes attribuées par l'éditeur EA concernant plusieurs aspects footballistiques (dribble, contrôle de balle...). Un extrait de la base de données est proposé \textit{\hyperref[extrait_base]{Figure 2.1}}. Nous avons considéré ces statistiques comme fiables étant donné la renommée de la licence et, naturellement, la volonté de l'éditeur de proposer au joueur l'expérience la plus fidèle à la réalité lorsqu'il jouera avec son équipe préférée dans le jeu. De plus, cette base de donnée nous met à disposition un très grand évantail d'informations concernant chaque joueurs, ce qui favorisera sûrement la fiabilité de notre clustering.\\[1cm]
 
-% \csvreader[
-%     tabular=|c|c|c|c|,
-%     table head=\hline Joueur & Poste & Vitesse & Tir \\ \hline,
-%     late after line=\\\hline,
-%     head to column names
-% ]{../fifa_league_21_train.csv}{}{\shortname & \potential & \age & \cdm}
+\begin{table}[h]
+  \label{extrait_base}
+  \centering
+  \begin{tabular}{cccc}
+    \toprule
+    Joueur & Poste & Dribble & Finission \\
+    \midrule
+    L. Messi & CAM (attaquant) & 96 & 95 \\
+    C. Ronaldo & LS (attaquant) & 88 & 95 \\
+    R. Lewandowski & ST (attaquant) & 85 & 94 \\
+    Neymar JR & LW (attaquant) & 95 & 87 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Extrait de la base de données}
+\end{table}
 
 \newpage
 \chapter{La méthode utilisée}
 \label{méthode}
 Pour manipuler notre base de données, nous avons décidé d'utiliser la méthode des \textit{K-means}. Cette dernière consiste à déterminer des "clusters" permettant de séparer l'ensemble de nos données en paquets suivant la similarité ou non des caractéristiques des individus entre eux. Sans oublier qu'on peut évidemment réaliser une analyse en composantes principales au préalable. Cependant, l'étape cruciale dans cette méthode est le choix du nombre K de clusters car l'objectif est d'obtenir K tel que la distance intra-cluster soit minimale et qu'en même temps K ne soit pas trop grand afin d'optimiser l'interprétabilité de nos résultats. Dans l'optique de faire ce choix, nous avons opté pour la méthode du coude. Celle-ci permet de tracer le graphe des distances intra-cluster en fonction du nombre de clusters K.
-Pour cela, pour chaque valeur de K donnée, K différents centres des centroïdes sont initialisés aléatoirement. Ensuite, ces derniers varient jusqu'à obtenir la plus petite distance intra-cluster possible.
+Pour cela, pour chaque valeur de K donnée, K différents centres des centroïdes sont initialisés aléatoirement. Ensuite, ces derniers varient jusqu'à obtenir la plus petite distance intra-cluster possible et ainsi avoir K qui minimise la double somme (1) : 
+\begin{equation}
+  \tag{1}
+  \sum_{k = 1}^{n} \sum_{x_i \in S_k} d(x_i, C_k)
+\end{equation}
 Après tracé des distances intra-clusters en fonction de K, nous pouvons conclure quant au bon nombre de cluster K à choisir.
 
 \newpage
 \chapter{Analyse des résultats}
 \label{analyse}
+Après avoir procédé à la méthode décrite en \textit{\hyperref[méthode]{Partie 3}} sur la base de données présentée en \textit{\hyperref[données]{Partie 2}}, nous avons obtenu les résultats affichés en \textit{\hyperref[résultats]{Figure 4.1}}. Comme dit précédemment, nous avons utilisé la technique du coude avec le tracé de graphe en \textit{\hyperref[coude]{Figure 4.2}} : ainsi, nous avons pu fixer le nombre de clusters à 3 (même si 2 conviendrait aussi mais aucune distinction entre attaquants, milieux et défenseurs n'aurait été faite).
+
+\begin{figure}[H]
+  \begin{subfigure}{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{clusters.png}
+    \label{résultats}
+    \caption*{Figure 4.1 : Représentation des individus en fonction des deux composantes principales avec les clusters}
+  \end{subfigure}
+  \hspace{0.05\textwidth}
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{coude.png}
+    \label{coude}
+    \caption*{Figure 4.2 : Graphe servant pour la technique du coude}
+  \end{subfigure}
+\end{figure}
+
+Ainsi, nous pouvons voir que les clusters formés permettent de différencier très facilement un gardien d'un autre poste. Cependant,  
 
 \newpage
 \chapter{Conclusion}
