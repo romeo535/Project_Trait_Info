@@ -1,6 +1,6 @@
 \documentclass[11pt, titlepage]{report}
 \usepackage[a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
-\usepackage[colorlinks=true, linkcolor=Blue]{hyperref} %pour faire des liens dans le rapport
+\usepackage[colorlinks=true, urlcolor=black, citecolor=black]{hyperref} %pour faire des liens dans le rapport
 \usepackage{indentfirst} %rajoute indentation premier paragraphe après chapitre
 \usepackage{graphicx} %pour les figures (arborescence de fichiers, makefile...)
 \usepackage{float} %pour bien positionner les figures
@@ -43,7 +43,7 @@
 
 \hypersetup{linkcolor=black}
 \tableofcontents
-\hypersetup{linkcolor=Blue}
+\hypersetup{linkcolor=blue}
 
 \chapter{Introduction}
 Dans ce rapport est abordé la manipulation d'une base de donnée de joueurs de football. Plus précisément, notre objectif a été d'essayer de regrouper les différents joueurs de foot présents dans la base de données selon leur poste sur le terrain (voir les différents postes d'une équipe de foot \textit{\hyperref[postes_foot]{Figure 1.1}}). Pour cela, nous avons choisi d'utiliser la méthode des \textit{K-means} comme décrit dans la \textit{\hyperref[méthode]{partie 3}}. Puis, nous analysons les résultats de l'utilisation de cette méthode sur la base de données présentée en \textit{\hyperref[données]{partie 2}} dans la \textit{\hyperref[analyse]{partie 4}}. Enfin, une conclusion du travail précédent est faite en \textit{\hyperref[conclusion]{dernière page}}.\\[1cm]
@@ -59,7 +59,7 @@ Dans ce rapport est abordé la manipulation d'une base de donnée de joueurs de 
 \newpage
 \chapter{Présentation de la base de données}
 \label{données}
-La base de données des caractéristiques de multiple joueurs de foot\footnote{lien vers la base de données} est extraite des notations du célèbre jeu \textit{EA FC} (anciennement \textit{FIFA}), précisément le $21^{\text{ème}}$ du nom. Celle-ci est structurée sous forme de table et est constituée de 550 individus (joueurs) et de 68 attributs. Ces attributs peuvent être qualitatifs comme le poste du joueur sur le terrain (défenseur central, ailier gauche, gardien...) ou bien plutôt quantitatifs comme ses notes attribuées par l'éditeur EA concernant plusieurs aspects footballistiques (dribble, contrôle de balle...). Un extrait de la base de données est proposé \textit{\hyperref[extrait_base]{Figure 2.1}}. Nous avons considéré ces statistiques comme fiables étant donné la renommée de la licence et, naturellement, la volonté de l'éditeur de proposer au joueur l'expérience la plus fidèle à la réalité lorsqu'il jouera avec son équipe préférée dans le jeu. De plus, cette base de donnée nous met à disposition un très grand évantail d'informations concernant chaque joueurs, ce qui favorisera sûrement la fiabilité de notre clustering.\\[1cm]
+La base de données des caractéristiques de multiple joueurs de foot\footnote{\href{https://www.kaggle.com/datasets/adityabhattacharya/fifa-club-position-prediction-dataset?fbclid=PAVERFWAO6ZFZleHRuA2FlbQIxMABzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadzT28owZ9w1vdFu\_jggFucmS1cAKFYZDz6GrMyxF7Nk9dUD67lElxh4w7Agg\_aem\_SsPC8zvbp61xjf\_hs4r3gw}{Lien cliquable vers la base de données}} est extraite des notations du célèbre jeu \textit{EA FC} (anciennement \textit{FIFA}), précisément le $22^{\text{ème}}$ du nom. Celle-ci est structurée sous forme de table et est constituée de 550 individus (joueurs) et de 68 attributs. Ces attributs peuvent être qualitatifs comme le poste du joueur sur le terrain (défenseur central, ailier gauche, gardien...) ou bien plutôt quantitatifs comme ses notes attribuées par l'éditeur EA concernant plusieurs aspects footballistiques (dribble, contrôle de balle...). Un extrait de la base de données est proposé \textit{\hyperref[extrait_base]{Figure 2.1}}. Nous avons considéré ces statistiques comme fiables étant donné la renommée de la licence et, naturellement, la volonté de l'éditeur de proposer au joueur l'expérience la plus fidèle à la réalité lorsqu'il jouera avec son équipe préférée dans le jeu. De plus, cette base de donnée nous met à disposition un très grand évantail d'informations concernant chaque joueurs, ce qui favorisera sûrement la fiabilité de notre clustering.\\[1cm]
 
 \begin{table}[h]
   \label{extrait_base}
@@ -109,10 +109,11 @@ Après avoir procédé à la méthode décrite en \textit{\hyperref[méthode]{Pa
   \end{subfigure}
 \end{figure}
 
-Ainsi, nous pouvons voir que les clusters formés permettent de différencier très facilement un gardien d'un autre poste. Cependant,  
+Ainsi, nous pouvons voir que les clusters formés permettent de différencier très facilement un gardien d'un autre poste. Cependant, un défenseur sera assez compliqué à distinguer d'un attanquant ou d'un défenseur.
 
 \newpage
 \chapter{Conclusion}
 \label{conclusion}
+En conclusion, nous avons bien réussi à appliquer la méthode \textit{K-means} à notre base de données de joueurs de football. Cette méthode nous permet alors d'identifier, plus ou moins assurément, le poste d'un joueur donné avec l'ensemble de ses caractéristiques footballistiques. Comme nous l'avons vu dans \textit{\hyperref[analyse]{l'analyse des résultats}}, la distinction entre deux joueurs occupant des postes de champ (donc non gardien) est assez complexe étant donné que les clusters déterminés ne délimitent pas clairement les joueurs à ces postes. Ainsi, il serait intéressant d'essayer d'utiliser une SVM (Support Vector Machines) pour obtenir une meilleur séparation rectiligne entre les données afin de tracer, à partir de ce résultat, de nouveaux clusters.
 
 \end{document}
